@@ -24,6 +24,8 @@
 
 #define PIN_PMU_EN (17) /**< @brief PMU_EN BCM:17 J5:11 */
 
+#define PIN_BURST (16) /**< @brief White LED BCM:16, physical pin 36 */
+
 #define PIN_SPI_ENABLE_S1_N (18) /**< @brief SPI S1 enable BCM:18 J5:12 */
 #define PIN_SPI_ENABLE_S2_N (27) /**< @brief SPI S2 enable BCM:27 J5:13 */
 #define PIN_SPI_ENABLE_S3_N (22) /**< @brief SPI S3 enable BCM:22 J5:15 */
@@ -103,6 +105,7 @@ static const gpio_config_t pin_config[] =
 	{PIN_INTERRUPT_S2_3V3, GPIO_DIR_INPUT_INTERRUPT},
 	{PIN_INTERRUPT_S3_3V3, GPIO_DIR_INPUT_INTERRUPT},
 	{PIN_INTERRUPT_S4_3V3, GPIO_DIR_INPUT_INTERRUPT},
+	{ PIN_BURST, GPIO_DIR_OUTPUT_LOW},
 	{0, GPIO_DIR_UNKNOWN}
 };
 
