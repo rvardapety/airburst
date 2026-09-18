@@ -2,13 +2,10 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 
 #include "acc_detector_distance.h"
 #include "acc_hal_definitions.h"
 #include "acc_hal_integration.h"
-#include "acc_integration.h"
-#include "acc_libgpiod.h"
 #include "acc_rss.h"
 #include "acc_rss_assembly_test.h"
 
@@ -17,11 +14,6 @@
 #define EXAMPLE_START_M  (0.02f)
 #define EXAMPLE_LENGTH_M (1.50f)
 #define EXAMPLE_PROFILE  ACC_SERVICE_PROFILE_2
-
-#define PIN_BURST 16
-#define PIN_STABLE 17
-#define PIN_HIGH 1
-#define PIN_LOW 0
 
 bool success = true;
 acc_detector_distance_handle_t distance_handle;
@@ -159,28 +151,10 @@ void airburst_test_destroy(void) {
     acc_rss_assembly_test_configuration_communication_write_read_test_disable(configuration);
 }
 
-// bool airburst_white_led_set(bool enable) {
-//    return acc_libgpiod_set(PIN_BURST, enable?PIN_HIGH:PIN_LOW);
-// }
-//
-// bool airburst_red_led_set(bool enable) {
-//    return acc_libgpiod_set(PIN_RED_LED, enable?PIN_HIGH:PIN_LOW);
-// }
-
-// void delay_ms(uint32_t ms) {
-//     acc_integration_sleep_ms(ms);
-// }
-
-void airburst_stabilized(void) {
-    acc_libgpiod_set(PIN_STABLE, PIN_HIGH);
+bool airburst_arm_bomb(void) {
+    return true;
 }
 
-void airburst_destabilized(void) {
-    acc_libgpiod_set(PIN_STABLE, PIN_LOW);
-}
-
-void airburst_bust_bomb(void) {
-    acc_libgpiod_set(PIN_BURST, PIN_HIGH);
-    acc_integration_sleep_ms(200);
-    acc_libgpiod_set(PIN_BURST, PIN_LOW);
+bool airburst_bust_bomb(void) {
+    return true;
 }
