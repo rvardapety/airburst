@@ -18,6 +18,7 @@
 #include "acc_integration_log.h"
 #include "acc_libgpiod.h"
 #include "acc_libspi.h"
+#include "airburst_pins.h"
 
 
 #define SENSOR_COUNT (4) /**< @brief The number of sensors available on the board */
@@ -103,6 +104,8 @@ static const gpio_config_t pin_config[] =
 	{PIN_INTERRUPT_S2_3V3, GPIO_DIR_INPUT_INTERRUPT},
 	{PIN_INTERRUPT_S3_3V3, GPIO_DIR_INPUT_INTERRUPT},
 	{PIN_INTERRUPT_S4_3V3, GPIO_DIR_INPUT_INTERRUPT},
+	{PIN_BURST, GPIO_DIR_OUTPUT_LOW},
+	{PIN_STABLE, GPIO_DIR_OUTPUT_LOW},
 	{0, GPIO_DIR_UNKNOWN}
 };
 

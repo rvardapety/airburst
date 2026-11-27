@@ -6,8 +6,11 @@
 #include "acc_detector_distance.h"
 #include "acc_hal_definitions.h"
 #include "acc_hal_integration.h"
+#include "acc_integration.h"
+#include "acc_libgpiod.h"
 #include "acc_rss.h"
 #include "acc_rss_assembly_test.h"
+#include "airburst_pins.h"
 
 #define DEFAULT_SENSOR_ID 2
 #define EXAMPLE_HWAAS    (63)
@@ -15,9 +18,9 @@
 #define EXAMPLE_LENGTH_M (1.50f)
 #define EXAMPLE_PROFILE  ACC_SERVICE_PROFILE_2
 
-bool success = true;
-acc_detector_distance_handle_t distance_handle;
-acc_rss_assembly_test_configuration_t configuration;
+static bool success = true;
+static acc_detector_distance_handle_t distance_handle;
+static acc_rss_assembly_test_configuration_t configuration;
 
 static void set_config(acc_detector_distance_configuration_t distance_configuration) {
     acc_detector_distance_configuration_requested_start_set(distance_configuration, EXAMPLE_START_M);
@@ -107,7 +110,12 @@ float airburst_get_distance_m(void) {
 
     if (!success) {
         printf("airburst_get_distance_m() failed\n");
-        return 0;
+        return AIRBURST_NO_DISTANCE;
+    }
+
+    // No peak detected: result[0] is not written by the detector
+    if (result_info.number_of_peaks == 0) {
+        return AIRBURST_NO_DISTANCE;
     }
 
     return result[0].distance_m;
@@ -118,12 +126,13 @@ bool airburst_distance_destroy(void) {
 
     acc_detector_distance_destroy(&distance_handle);
 
+    // true on success, consistent with the other bool functions in this library
     if (deactivated && success) {
         printf("Application finished OK\n");
-        return false;
+        return true;
     }
 
-    return true;
+    return false;
 }
 
 void airburst_test_init(void) {
@@ -157,4 +166,18 @@ bool airburst_arm_bomb(void) {
 
 bool airburst_bust_bomb(void) {
     return true;
+}
+
+void airburst_stabilized(void) {
+    acc_libgpiod_set(PIN_STABLE, PIN_HIGH);
+}
+
+void airburst_destabilized(void) {
+    acc_libgpiod_set(PIN_STABLE, PIN_LOW);
+}
+
+void airburst_led_on(void) {
+    acc_libgpiod_set(PIN_BURST, PIN_HIGH);
+    acc_integration_sleep_ms(200);
+    acc_libgpiod_set(PIN_BURST, PIN_LOW);
 }
